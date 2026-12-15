@@ -8,7 +8,7 @@
  ],
  "block": [],
  "blocked": false,
- "files_scanned": 283,
+ "files_scanned": 284,
  "patterns": [
   "anthropic_key",
   "aws_access_key",

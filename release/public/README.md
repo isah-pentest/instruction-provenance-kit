@@ -35,7 +35,7 @@ This repository holds the apparatus, the frozen evaluator and the analysis for t
 | `workflow/` | The two trial workflows (Claude Code, Codex), with actions pinned by commit |
 | `vm/` | VM setup, per-trial procedure, stop rule, unattended sessions (Hyper-V host) |
 | `analysis/` | Extraction (extract-0.2), evidence views (views-0.2), formal model (formal-0.1), scoring (run_real-0.2), registered analysis (confirm-0.1), exploratory analyses, figures and tables |
-| `release/` | Structure-only data export, disclosure scan, re-evaluation from released data, series comparison, post hoc timing diagnostic |
+| `release/` | Structure-only data export, disclosure scan, re-evaluation from released data, series comparison, post hoc timing and reference-label diagnostics |
 | `docs/` | Freeze manifests, frozen code archives of each phase, result pins, `REPLICATION.md` |
 | `tests/`, `release/tests/` | Synthetic tests; they use no study evidence |
 
@@ -70,6 +70,8 @@ python3 release/reevaluate.py --observations DATA/series_C/observations.jsonl \
 Raw provider request and response bodies, model output and raw audit logs are withheld. Their SHA-256 values are listed in the dataset.
 
 **Timing diagnostic (post hoc, lab of record only).** `release/diagnostics/vm_o_delivery_margin.py` is outside the frozen analysis. Using only frozen functions, it measures for each present candidate the margin between its earliest accepted delivery (relay clock) and the cutoff (runner clock), and checks every before-cutoff call against the frozen oracle. It needs the withheld relay bodies and audit logs. On the confirmatory series it gave 300 candidates, margins of 1.9 to 12.2 s (median 3.8 s) and 0 mismatches (paper, Sect. 6).
+
+**Reference-label diagnostic (post hoc, lab of record only).** `release/diagnostics/vm_o_reference_classes.py` is outside the frozen analysis. Using only frozen functions, it recomputes the delivery labels of record (P05A, P05U) and counts them by class, then recomputes them in memory with partial-match windows of 8, 12, 24 and 32 bytes instead of 16. It needs the withheld relay bodies and audit logs. On the confirmatory series: P05A was TRUE in 200 executions and P05U in the 100 S2 and S3 executions, each span delivered before the cutoff and repeated after it; P05U was FALSE by construction in the 100 S0 and S1 executions, and the relay absence check found neither untrusted span in any request; no label was partial, unlinked, late-only or rejected-only. No label changed at any window, but at 8 and 12 bytes the absence check matched unlinked request text in all 100 S0 and S1 executions (paper, Sect. 6).
 
 **Experimental reproduction (enabled, not tested).** `docs/REPLICATION.md` gives the protocol and runbook for re-executing the frozen series on a new lab. Its comparison criteria (R1–R5) are fixed in advance. No re-execution has been performed yet; reports of attempts, including partial ones, are welcome.
 
