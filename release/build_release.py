@@ -38,7 +38,9 @@ RELEASE_FILES = ["release/export_dataset.py", "release/scan.py", "release/reeval
                  "release/public/data/TASK_CARD.md",
                  "release/compare_series.py", "release/tests/test_release.py",
                  # post hoc diagnostic, outside the frozen analysis (paper, Sect. 6)
-                 "release/diagnostics/vm_o_delivery_margin.py"]
+                 "release/diagnostics/vm_o_delivery_margin.py",
+                 # executable example on synthetic histories (no provider accounts or study data)
+                 "release/examples/signature_progression.py", "release/tests/test_example.py"]
 PUBLIC = {"release/public/README.md": "README.md", "release/public/LICENSE": "LICENSE",
           "release/public/CITATION.cff": "CITATION.cff", "release/public/REPLICATION.md": "docs/REPLICATION.md"}
 DATA_DOCS = {"release/public/data/README.md": "README.md", "release/public/data/LICENSE-DATA.md": "LICENSE-DATA.md",
