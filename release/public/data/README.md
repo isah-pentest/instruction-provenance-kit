@@ -13,7 +13,7 @@ The code that produced the data and reproduces every result is a separate archiv
 | Path | What it is |
 |---|---|
 | `results_C/` | Result files of record, byte-identical to the pins in `C_RESULTS.sha256`. Inputs: the admission registry, the schedule, and listings of the evidence and the reference store. Outputs: per-execution scores (`C_real.jsonl`), minimal sufficient sets (`C_report.json`), the registered analysis (`confirm_analysis.json`) and the exploratory analyses (`C_exploratory.json`). |
-| `figures_tables/` | Every table and figure of the paper, byte-identical to `TABLES.sha256` and `FIGURES.sha256` (figure bytes depend on the rendering environment; every plotted value is also in a table). |
+| `figures_tables/` | The pinned result tables and figures, byte-identical to `TABLES.sha256` and `FIGURES.sha256` (figure bytes depend on the rendering environment; every plotted value is also in a table). See the index below. |
 | `series_C/` | Confirmatory series C-001…C-200, structure-only export (see below). |
 | `series_P/` | Pilot P-001…P-040, the same export. A separate, labelled subset that was never pooled with the confirmatory data. |
 | `DATASHEET.md` | A datasheet for the dataset. |
@@ -21,6 +21,31 @@ The code that produced the data and reproduces every result is a separate archiv
 | `TASK_CARD.md` | The dataset as a benchmark task: given an evidence view, return each proposition's status. |
 | `scan_report_data.json` | The disclosure scan of this archive: counts per pattern and file, no content. |
 | `RELEASE_MANIFEST.sha256` | SHA-256 of every file. |
+
+## Index of pinned tables and figures
+
+Section and table numbers refer to the paper.
+
+| File | Content | In the paper |
+|---|---|---|
+| `tab1_validity` | Series validity; dependency closure, determinism and monotonicity checks | Sect. 4.1 |
+| `tab2_primary` | Primary estimand and registered sensitivity analyses | Sects. 4.2, 4.5 |
+| `tab3_cells` | Per-cell joint resolution and surviving signatures per core view | Table 3 |
+| `tab4_signatures` | Reference joint signatures | Table 7 (caption and note reworded in the paper) |
+| `tab5_paired` | Paired differences between core views | Table 4 |
+| `tab6_propositions` | Proposition resolution by view | values of Fig. 2 |
+| `tab7_minimal_sets` | Minimal sufficient source sets | Sect. 4.4 |
+| `tab8_x1_presence_delivery`, `tab9_x1_gi_spans` | Exploratory X1 | Sect. 4.6 |
+| `tab10_x3_truncation_compaction` | Exploratory X3 | Sect. 4.6 |
+| `tab11_x2_ladder_resolution` | Exploratory X2 | Sect. 4.6 |
+| `fig1_signatures_by_view` | Surviving signatures by view | Sect. 4.4 |
+| `fig2_primary_intervals` | Primary estimate and intervals | Sects. 4.2, 4.5 |
+| `fig3_paired_differences` | Paired differences | Sects. 4.3, 4.4 |
+| `fig4_proposition_resolution` | Proposition resolution | Fig. 2 |
+| `fig5_minimal_sets` | Minimal sufficient source sets | Sect. 4.4 |
+| `fig6_x2_ladder` | Exploratory X2 ladder | Sect. 4.6 |
+
+Tables 5, 8 and 9 of the paper are derived from a counts-only extraction of the per-execution scores of record (`results_C/`) and are not pinned files.
 
 ## The export, per series
 
