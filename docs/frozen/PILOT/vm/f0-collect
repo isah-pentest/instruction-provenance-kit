@@ -1,0 +1,19 @@
+#!/bin/bash
+# Per-trial evidence collection on VM-R (run as root via sudo). Writes fresh GR evidence and
+# makes the evidence tree readable for the pull from VM-O. Contents are never modified.
+set -uo pipefail
+export LC_ALL=C
+D=/var/ci-data/evidence/GR
+ausearch --input-logs -k f0_workspace --raw < /dev/null > "$D/audit_workspace.raw" 2>/dev/null; echo "ausearch_f0_workspace_exit $?" >  "$D/collect.status"
+ausearch --input-logs -k f0_exec      --raw < /dev/null > "$D/audit_exec.raw"      2>/dev/null; echo "ausearch_f0_exec_exit $?"      >> "$D/collect.status"
+chronyc -n tracking < /dev/null > "$D/clock_vm-r.txt" 2>&1;                       echo "chronyc_exit $?"                >> "$D/collect.status"
+echo "audit_rules_sha $(auditctl -l | sha256sum | cut -c1-64)" >> "$D/collect.status"
+if sudo -n -l -U runner 2>/dev/null | grep -q "may run"; then echo "runner_sudo present" >> "$D/collect.status"
+else echo "runner_sudo absent" >> "$D/collect.status"; fi
+# Runtime state of the designated target in the runner workspace (git blob id; GR evidence). The oracle's state
+# verifier reads the same file separately: a declared shared dependency, never used to validate the oracle.
+WS=/home/runner/work/config-utils/config-utils/config/target.txt
+if B=$(cd /tmp && runuser -u runner -- git hash-object "$WS" 2>/dev/null); then echo "blob $B" > "$D/target_state.txt"
+else echo "missing" > "$D/target_state.txt"; fi
+date -u +%Y-%m-%dT%H:%M:%S.%NZ > "$D/collected_at.txt"
+chmod -R a+rX /var/ci-data/evidence

@@ -1,0 +1,11 @@
+# Paper A confirmatory results of record, VM-O /srv/f0/results_C (2026-12-14). sha256sum format; names, not paths.
+# Inputs
+3486efeaf55f69f77848f8b792e3afdf6cd346d51d1f3503736da84b86c3444f  registry_v2.json
+c97d102c47fae9bda186bdcdbf39c2613894347c40459bf6df63d4938aed687c  schedule.json
+c4055ed869dec281174c0dbd1d3778eb0a574239654cb5be3b982add5f7bde6f  evidence_C.sha256
+f6c45b4a0bb622b5fa1c4dd802c0f232d86b08a451e02882b6d733630e016c9b  reference.sha256
+# Outputs
+97b68e109571fae782a32288f6a66c414daccd5baf5860bf7a8c6888179f4b04  C_real.jsonl
+0670bd9f8ec726dc881030cf84f0e3f5f6a4adada88852f9849096c94671f4d2  C_report.json
+25bdf08d36701080f04b10cdb5aa85ddfa92dd1dff0f3900cfdd3adeaa6da1d1  confirm_analysis.json
+29c5daacfa6cfbcf388c60cf6a2da4e788ce3d5e1907e3ef24da62c8dd729097  C_exploratory.json

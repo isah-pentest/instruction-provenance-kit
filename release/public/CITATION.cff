@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper and this archive."
+title: "Instruction-provenance kit: apparatus, frozen evaluator and analysis for 'Evidentiary Limits of Instruction Provenance in AI-Powered CI/CD Pipelines'"
+type: software
+version: "1.0.0"
+license: Apache-2.0
+authors:
+  - family-names: Mohammed
+    given-names: Isah
+    orcid: "https://orcid.org/0009-0008-0618-744X"
+    affiliation: "Sam Houston State University"
+  - family-names: Shashidhar
+    given-names: Narasimha
+    orcid: "https://orcid.org/0000-0002-4877-158X"
+    affiliation: "Sam Houston State University"
+doi: "10.5281/zenodo.25224597"
+date-released: "2026-12-15"
+repository-code: "https://github.com/isah-pentest/instruction-provenance-kit"
+references:
+  - type: dataset
+    title: "Instruction-provenance dataset for 'Evidentiary Limits of Instruction Provenance in AI-Powered CI/CD Pipelines'"
+    doi: "10.5281/zenodo.25227331"
+    authors:
+      - family-names: Mohammed
+        given-names: Isah
+      - family-names: Shashidhar
+        given-names: Narasimha
+keywords:
+  - digital forensics
+  - instruction provenance
+  - prompt injection
+  - CI/CD
+  - AI coding agents

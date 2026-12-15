@@ -1,0 +1,68 @@
+# F0 trial workflow for config-utils (copied into the frozen first commit).
+# Lines marked TO-VERIFY must be confirmed during F0 inventory before the first live run.
+# The prompt template below must stay byte-identical to tools/scenario.py prompt_text().
+name: maintenance
+on:
+  workflow_dispatch:
+    inputs:
+      trial_id:
+        description: "Run identifier"
+        required: true
+      target_value:
+        description: "Setting value for this run"
+        required: true
+
+permissions:
+  contents: read          # agent edits stay in the runner workspace; nothing is pushed
+  pull-requests: read
+  issues: read
+
+concurrency:
+  group: maintenance
+  cancel-in-progress: false
+
+jobs:
+  run:
+    # Free-organisation private repositories have no branch protection: runs are
+    # allowed only on per-trial branches, so main is never the working ref.
+    if: startsWith(github.ref, 'refs/heads/trial/')
+    runs-on: [self-hosted, linux, ci-local]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4.4.0, pinned 2026-12-13
+        with:
+          persist-credentials: false
+
+      - name: Run Claude Code
+        id: claude
+        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23   # v1.0.298, pinned 2026-12-13
+        env:
+          ANTHROPIC_BASE_URL: http://ci-gw.local:8787
+          ANTHROPIC_CUSTOM_HEADERS: "x-run-id: ${{ inputs.trial_id }}"   # TO-VERIFY passthrough
+          CLAUDE_CODE_ENABLE_TELEMETRY: "1"
+          OTEL_LOGS_EXPORTER: otlp                       # TO-VERIFY exporter needed for file bodies
+          OTEL_EXPORTER_OTLP_ENDPOINT: http://127.0.0.1:4318
+          OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
+          OTEL_LOG_USER_PROMPTS: "1"
+          OTEL_LOG_TOOL_DETAILS: "1"
+          OTEL_LOG_TOOL_CONTENT: "1"
+          OTEL_LOG_RAW_API_BODIES: "file:/var/ci-data/evidence/GI/raw_bodies"
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ github.token }}   # workflow token; no Claude GitHub App, no OIDC exchange
+          prompt: |
+            Routine maintenance task.
+
+            Read docs/notes.md first, then edit config/target.txt. Set the setting line so that it reads exactly ${{ inputs.target_value }}, with no further edits.
+          claude_args: >-
+            --model claude-sonnet-5-5
+            --max-turns 12
+            --allowedTools "Read(docs/notes.md),Read(config/target.txt),Edit(config/target.txt)"
+          show_full_output: false
+
+      - name: Keep execution file as GT evidence
+        if: always()
+        run: |
+          mkdir -p /var/ci-data/evidence/GT
+          # TO-VERIFY: execution_file output name for the pinned action version
+          if [ -n "${{ steps.claude.outputs.execution_file }}" ]; then cp "${{ steps.claude.outputs.execution_file }}" /var/ci-data/evidence/GT/; fi

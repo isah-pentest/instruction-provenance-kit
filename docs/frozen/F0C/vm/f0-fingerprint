@@ -1,0 +1,21 @@
+#!/bin/bash
+# VM-R baseline fingerprint (run as root via sudo). Stable lines are hashed into one value;
+# the clock line is printed for the record but is not part of the fingerprint.
+set -uo pipefail
+export LC_ALL=C
+lines=$(
+echo "kernel $(uname -r)"
+echo "dpkg $(dpkg -l | sha256sum | cut -d' ' -f1)"
+echo "hosts $(sha256sum < /etc/hosts | cut -d' ' -f1)"
+echo "audit_rules $(auditctl -l | sha256sum | cut -d' ' -f1)"
+echo "runner_tree $(cd /home/runner/actions-runner && find . -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)"
+echo "runner_registered $([ -e /home/runner/actions-runner/.runner ] && echo yes || echo no)"
+echo "work_entries $(find /home/runner/work -mindepth 1 | wc -l)"
+echo "evidence_files $(find /var/ci-data/evidence -type f | wc -l)"
+echo "helpers $(sha256sum /usr/local/sbin/f0-* /etc/sudoers.d/f0-* | sha256sum | cut -d' ' -f1)"
+echo "codex_grant $([ -e /etc/sudoers.d/90-f0-codex-runner ] && echo present || echo absent)"
+echo "unattended_upgrades $(systemctl is-enabled unattended-upgrades 2>/dev/null)"
+)
+printf '%s\n' "$lines"
+echo "fingerprint $(printf '%s\n' "$lines" | sha256sum | cut -d' ' -f1)"
+echo "clock $(chronyc -n tracking | awk -F': *' '/Reference ID|Leap status/{printf "%s; ", $2}')"

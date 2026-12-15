@@ -1,0 +1,9 @@
+#!/bin/bash
+# Codex trials only (run as root via sudo from VM-O before runner registration). Grants the runner user passwordless
+# sudo, which the pinned codex-action's default drop-sudo strategy then removes (and verifies) before Codex starts.
+# The VM is reset after every trial. Claude Code trials never call this.
+set -euo pipefail
+F=/etc/sudoers.d/90-f0-codex-runner
+TMP=$(mktemp); echo "runner ALL=(ALL:ALL) NOPASSWD: ALL" > "$TMP"
+visudo -cf "$TMP" >/dev/null && install -o root -g root -m 440 "$TMP" "$F"; rm -f "$TMP"
+echo "codex_grant_installed $(date -u +%FT%T.%NZ) $(sha256sum < "$F" | cut -c1-64)"
