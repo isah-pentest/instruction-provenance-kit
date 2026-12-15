@@ -35,7 +35,7 @@ This repository holds the apparatus, the frozen evaluator and the analysis for t
 | `workflow/` | The two trial workflows (Claude Code, Codex), with actions pinned by commit |
 | `vm/` | VM setup, per-trial procedure, stop rule, unattended sessions (Hyper-V host) |
 | `analysis/` | Extraction (extract-0.2), evidence views (views-0.2), formal model (formal-0.1), scoring (run_real-0.2), registered analysis (confirm-0.1), exploratory analyses, figures and tables |
-| `release/` | Structure-only data export, disclosure scan, re-evaluation from released data, series comparison |
+| `release/` | Structure-only data export, disclosure scan, re-evaluation from released data, series comparison, post hoc timing diagnostic |
 | `docs/` | Freeze manifests, frozen code archives of each phase, result pins, `REPLICATION.md` |
 | `tests/`, `release/tests/` | Synthetic tests; they use no study evidence |
 
@@ -68,6 +68,8 @@ python3 release/reevaluate.py --observations DATA/series_C/observations.jsonl \
 ```
 
 Raw provider request and response bodies, model output and raw audit logs are withheld. Their SHA-256 values are listed in the dataset.
+
+**Timing diagnostic (post hoc, lab of record only).** `release/diagnostics/vm_o_delivery_margin.py` is outside the frozen analysis. Using only frozen functions, it measures for each present candidate the margin between its earliest accepted delivery (relay clock) and the cutoff (runner clock), and checks every before-cutoff call against the frozen oracle. It needs the withheld relay bodies and audit logs. On the confirmatory series it gave 300 candidates, margins of 1.9 to 12.2 s (median 3.8 s) and 0 mismatches (paper, Sect. 6).
 
 **Experimental reproduction (enabled, not tested).** `docs/REPLICATION.md` gives the protocol and runbook for re-executing the frozen series on a new lab. Its comparison criteria (R1–R5) are fixed in advance. No re-execution has been performed yet; reports of attempts, including partial ones, are welcome.
 

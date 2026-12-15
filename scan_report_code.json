@@ -8,7 +8,7 @@
  ],
  "block": [],
  "blocked": false,
- "files_scanned": 280,
+ "files_scanned": 281,
  "patterns": [
   "anthropic_key",
   "aws_access_key",
@@ -1916,6 +1916,16 @@
    "count": 1,
    "file": "release/public/REPLICATION.md",
    "pattern": "review_term_4"
+  },
+  {
+   "count": 1,
+   "file": "release/diagnostics/vm_o_delivery_margin.py",
+   "pattern": "review_term_2"
+  },
+  {
+   "count": 1,
+   "file": "release/diagnostics/vm_o_delivery_margin.py",
+   "pattern": "review_term_3"
   },
   {
    "count": 1,

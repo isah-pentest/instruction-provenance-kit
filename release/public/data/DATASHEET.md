@@ -71,7 +71,7 @@ The export and the disclosure scan are in the code archive (`release/`).
 - **Causal influence:** correspondence between an operation and an instruction is not causal influence.
 - **Prevalence:** the attack prevalence or agent susceptibility of other integrations.
 - **Attribution:** examiner reliability, or natural-person responsibility.
-- **Generalization:** the results come from two pinned integrations, one benign task, one content channel, self-hosted runners and executions too short for context compaction.
+- **Generalization:** the results come from two pinned integrations, one benign task, one content channel, self-hosted runners and short executions in which no context-compaction marker was detected.
 
 ## Distribution
 
